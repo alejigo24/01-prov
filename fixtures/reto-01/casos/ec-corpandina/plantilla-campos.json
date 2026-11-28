@@ -1,0 +1,50 @@
+[
+  {
+    "etiqueta": "Denominación social",
+    "campo": "denominacion"
+  },
+  {
+    "etiqueta": "RUC",
+    "campo": "ruc"
+  },
+  {
+    "etiqueta": "Domicilio",
+    "campo": "domicilio"
+  },
+  {
+    "etiqueta": "País",
+    "campo": "pais"
+  },
+  {
+    "etiqueta": "E-mail de contacto",
+    "campo": "email"
+  },
+  {
+    "etiqueta": "Giro del negocio",
+    "campo": "giro"
+  },
+  {
+    "etiqueta": "Apoderado",
+    "campo": "apoderado"
+  },
+  {
+    "etiqueta": "ID representante",
+    "campo": "id_rep"
+  },
+  {
+    "etiqueta": "Entidad bancaria",
+    "campo": "banco"
+  },
+  {
+    "etiqueta": "Account number",
+    "campo": "cuenta"
+  },
+  {
+    "etiqueta": "Código SWIFT",
+    "campo": "swift"
+  },
+  {
+    "etiqueta": "Fecha de constitución",
+    "campo": "fecha_const"
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "etiqueta": "Nombre o razón social",
+    "hoja": "Registro",
+    "celda": "B4"
+  },
+  {
+    "etiqueta": "NIT sin DV",
+    "hoja": "Registro",
+    "celda": "B5"
+  },
+  {
+    "etiqueta": "DV",
+    "hoja": "Registro",
+    "celda": "D5"
+  },
+  {
+    "etiqueta": "Dirección principal",
+    "hoja": "Registro",
+    "celda": "B6"
+  },
+  {
+    "etiqueta": "Ciudad",
+    "hoja": "Registro",
+    "celda": "B7"
+  },
+  {
+    "etiqueta": "Teléfono",
+    "hoja": "Registro",
+    "celda": "D7"
+  },
+  {
+    "etiqueta": "Correo para facturas",
+    "hoja": "Registro",
+    "celda": "B8"
+  },
+  {
+    "etiqueta": "Código CIIU",
+    "hoja": "Registro",
+    "celda": "B9"
+  },
+  {
+    "etiqueta": "Régimen tributario",
+    "hoja": "Registro",
+    "celda": "B10"
+  },
+  {
+    "etiqueta": "¿Es gran contribuyente?",
+    "hoja": "Registro",
+    "celda": "B11"
+  },
+  {
+    "etiqueta": "¿Es autorretenedor?",
+    "hoja": "Registro",
+    "celda": "D11"
+  },
+  {
+    "etiqueta": "Nombre del representante legal",
+    "hoja": "Registro",
+    "celda": "B13"
+  },
+  {
+    "etiqueta": "Cédula representante legal",
+    "hoja": "Registro",
+    "celda": "B14"
+  },
+  {
+    "etiqueta": "Banco",
+    "hoja": "Registro",
+    "celda": "B16"
+  },
+  {
+    "etiqueta": "Tipo de cuenta",
+    "hoja": "Registro",
+    "celda": "D16"
+  },
+  {
+    "etiqueta": "No. cuenta",
+    "hoja": "Registro",
+    "celda": "B17"
+  },
+  {
+    "etiqueta": "Titular de la cuenta",
+    "hoja": "Registro",
+    "celda": "B18"
+  }
+]

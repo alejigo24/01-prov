@@ -1,0 +1,42 @@
+{
+  "id": "pa-logistica-istmo",
+  "cliente": "Logística Istmo Corp.",
+  "pais": "PA",
+  "formato": "pdf",
+  "fecha_solicitud": "2026-05-28",
+  "fecha_limite": "2026-06-15",
+  "contacto_cliente": "compras@logisticaistmo.com",
+  "campos_solicitados": [
+    "Legal name",
+    "Identificación fiscal",
+    "Dirección fiscal",
+    "Website",
+    "Business activity",
+    "Incorporation date",
+    "Legal representative",
+    "Cargo",
+    "Bank",
+    "Account type",
+    "Account number",
+    "Correo electrónico de facturación",
+    "Tamaño de la empresa"
+  ],
+  "soportes_requeridos": [
+    {
+      "tipo": "camara_comercio",
+      "vigencia_maxima_dias": 30
+    },
+    {
+      "tipo": "estados_financieros",
+      "vigencia_maxima_dias": 365
+    },
+    {
+      "tipo": "parafiscales",
+      "vigencia_maxima_dias": 30
+    },
+    {
+      "tipo": "cedula_representante",
+      "vigencia_maxima_dias": null
+    }
+  ]
+}

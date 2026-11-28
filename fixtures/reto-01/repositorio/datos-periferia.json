@@ -1,0 +1,59 @@
+{
+  "razon_social": "PERIFERIA IT GROUP S.A.S.",
+  "nombre_comercial": "Periferia IT Group",
+  "nit": "900111222",
+  "dv": "1",
+  "tipo_persona": "Jurídica",
+  "pais": "Colombia",
+  "departamento": "Antioquia",
+  "ciudad": "Medellín",
+  "direccion": "Carrera 43A # 1-50, Torre 2, Oficina 901",
+  "codigo_postal": "050021",
+  "telefono": "+57 604 444 1234",
+  "sitio_web": "www.periferiaitgroup.com",
+  "email_facturacion": "facturacion@periferiaitgroup.com",
+  "email_notificaciones": "proveedores@periferiaitgroup.com",
+  "actividad_economica_ciiu": "6201 - Actividades de desarrollo de sistemas informáticos",
+  "regimen_tributario": "Responsable de IVA - Régimen común",
+  "gran_contribuyente": "No",
+  "autorretenedor": "No",
+  "responsable_ica": "Sí",
+  "tamano_empresa": "Mediana",
+  "fecha_constitucion": "2012-03-15",
+  "numero_empleados": 420,
+  "representante_legal": {
+    "nombre": "Andrés Felipe Restrepo Gómez",
+    "tipo_documento": "CC",
+    "documento": "71.234.567",
+    "cargo": "Gerente General",
+    "email": "gerencia@periferiaitgroup.com",
+    "telefono": "+57 300 123 4567"
+  },
+  "contacto_comercial": {
+    "nombre": "Diana Castro",
+    "cargo": "Directora Comercial",
+    "email": "diana.castro@periferiaitgroup.com",
+    "telefono": "+57 310 555 0001"
+  },
+  "contacto_tesoreria": {
+    "nombre": "Luis Ramírez",
+    "cargo": "Tesorero",
+    "email": "tesoreria@periferiaitgroup.com",
+    "telefono": "+57 604 444 1235"
+  },
+  "cuenta_bancaria": {
+    "banco": "Bancolombia",
+    "tipo_cuenta": "Corriente",
+    "numero_cuenta": "123-456789-01",
+    "titular": "PERIFERIA IT GROUP S.A.S.",
+    "swift": "COLOCOBM",
+    "moneda": "COP"
+  },
+  "ingresos_anuales_ultimo_ejercicio": 48500000000,
+  "activos_totales": 21300000000,
+  "patrimonio": 9800000000,
+  "certificaciones": [
+    "ISO 9001:2015",
+    "ISO 27001:2022"
+  ]
+}

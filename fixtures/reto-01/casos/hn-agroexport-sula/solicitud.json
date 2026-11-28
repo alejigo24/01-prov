@@ -1,0 +1,43 @@
+{
+  "id": "hn-agroexport-sula",
+  "cliente": "Agroexportadora del Valle de Sula S. de R.L.",
+  "pais": "HN",
+  "formato": "excel",
+  "fecha_solicitud": "2026-05-27",
+  "fecha_limite": "2026-06-12",
+  "contacto_cliente": "compras@agroexportsula.com",
+  "campos_solicitados": [
+    "Company name",
+    "Tax ID",
+    "Address",
+    "City",
+    "Country",
+    "Legal representative",
+    "Sales contact",
+    "Email contacto comercial",
+    "Bank",
+    "Account number",
+    "BIC",
+    "Number of employees",
+    "Licencia de operación municipal",
+    "Póliza de responsabilidad civil"
+  ],
+  "soportes_requeridos": [
+    {
+      "tipo": "camara_comercio",
+      "vigencia_maxima_dias": 60
+    },
+    {
+      "tipo": "rut",
+      "vigencia_maxima_dias": 365
+    },
+    {
+      "tipo": "estados_financieros",
+      "vigencia_maxima_dias": 365
+    },
+    {
+      "tipo": "poliza_rc",
+      "vigencia_maxima_dias": 365
+    }
+  ]
+}

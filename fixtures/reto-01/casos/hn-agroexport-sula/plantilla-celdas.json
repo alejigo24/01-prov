@@ -1,0 +1,72 @@
+[
+  {
+    "etiqueta": "Company name",
+    "hoja": "Registro",
+    "celda": "C3"
+  },
+  {
+    "etiqueta": "Tax ID",
+    "hoja": "Registro",
+    "celda": "C4"
+  },
+  {
+    "etiqueta": "Address",
+    "hoja": "Registro",
+    "celda": "C5"
+  },
+  {
+    "etiqueta": "City",
+    "hoja": "Registro",
+    "celda": "C6"
+  },
+  {
+    "etiqueta": "Country",
+    "hoja": "Registro",
+    "celda": "C7"
+  },
+  {
+    "etiqueta": "Legal representative",
+    "hoja": "Registro",
+    "celda": "C9"
+  },
+  {
+    "etiqueta": "Sales contact",
+    "hoja": "Registro",
+    "celda": "C10"
+  },
+  {
+    "etiqueta": "Email contacto comercial",
+    "hoja": "Registro",
+    "celda": "C11"
+  },
+  {
+    "etiqueta": "Bank",
+    "hoja": "Registro",
+    "celda": "C13"
+  },
+  {
+    "etiqueta": "Account number",
+    "hoja": "Registro",
+    "celda": "C14"
+  },
+  {
+    "etiqueta": "BIC",
+    "hoja": "Registro",
+    "celda": "C15"
+  },
+  {
+    "etiqueta": "Number of employees",
+    "hoja": "Registro",
+    "celda": "C17"
+  },
+  {
+    "etiqueta": "Licencia de operación municipal",
+    "hoja": "Registro",
+    "celda": "C18"
+  },
+  {
+    "etiqueta": "Póliza de responsabilidad civil",
+    "hoja": "Registro",
+    "celda": "C19"
+  }
+]

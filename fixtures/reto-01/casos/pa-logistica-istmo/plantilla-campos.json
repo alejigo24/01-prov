@@ -1,0 +1,54 @@
+[
+  {
+    "etiqueta": "Legal name",
+    "campo": "legal_name"
+  },
+  {
+    "etiqueta": "Identificación fiscal",
+    "campo": "tax_id"
+  },
+  {
+    "etiqueta": "Dirección fiscal",
+    "campo": "address"
+  },
+  {
+    "etiqueta": "Website",
+    "campo": "website"
+  },
+  {
+    "etiqueta": "Business activity",
+    "campo": "activity"
+  },
+  {
+    "etiqueta": "Incorporation date",
+    "campo": "incorporation"
+  },
+  {
+    "etiqueta": "Legal representative",
+    "campo": "legal_rep"
+  },
+  {
+    "etiqueta": "Cargo",
+    "campo": "rep_title"
+  },
+  {
+    "etiqueta": "Bank",
+    "campo": "bank"
+  },
+  {
+    "etiqueta": "Account type",
+    "campo": "account_type"
+  },
+  {
+    "etiqueta": "Account number",
+    "campo": "account_number"
+  },
+  {
+    "etiqueta": "Correo electrónico de facturación",
+    "campo": "billing_email"
+  },
+  {
+    "etiqueta": "Tamaño de la empresa",
+    "campo": "size"
+  }
+]
