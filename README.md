@@ -5,7 +5,7 @@ Agente conversacional que lee la solicitud de registro como proveedor que envía
 ## Link de prueba
 
 - **URL:** https://01-prov-production.up.railway.app
-- **Código de acceso:** `<<CODIGO_DE_ACCESO>>`
+- **Código de acceso:** `P3did0-7342-Norte`
 - Prompts sugeridos: `Procesa el caso co-industrias-delta y arma el paquete` (luego `confirmo` para el envío simulado), `Procesa hn-agroexport-sula con fecha 2026-09-01`, `Procesa pa-logistica-istmo`.
 
 ## Levantar en local (un comando)
