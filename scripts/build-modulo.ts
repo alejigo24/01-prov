@@ -1,8 +1,8 @@
 /**
  * Genera modulo/ (bonus PRD 9.4) a partir de las MISMAS fuentes que usa la app:
  *   agent/prompt.md                  → modulo/agent.md (frontmatter + system prompt)
- *   src/knowledge/contratos.md  → modulo/skill/contratos/SKILL.md
- *   src/tools/contratos.ts                  → modulo/tools/contratos.ts (re-export, no copia)
+ *   src/knowledge/registro-proveedor.md  → modulo/skill/registro-proveedor/SKILL.md
+ *   src/tools/proveedor.ts                  → modulo/tools/proveedor.ts (re-export, no copia)
  *   npx tsx scripts/build-modulo.ts           genera
  *   npx tsx scripts/build-modulo.ts --check   falla si modulo/ quedó desactualizado (lo usa demo.ts)
  */
@@ -15,7 +15,7 @@ const leer = (p: string) => readFileSync(join(root, p), "utf8").replace(/\r\n/g,
 export function piezasModulo(): Record<string, string> {
   return {
     "modulo/agent.md": `---
-description: Agente de contratos vigentes — lee el buzón, extrae datos del contrato con confianza, clasifica (nuevo/actualización/duplicado/rechazado), registra en el maestro y genera alertas.
+description: Agente de registro como proveedor — lee la solicitud del cliente, mapea los campos al maestro de Periferia, genera el formulario (xlsx/pdf) y arma el paquete para firma con confirmación humana.
 mode: primary
 permission:
   edit: deny
@@ -23,18 +23,18 @@ permission:
 ---
 
 ${leer("agent/prompt.md")}`,
-    "modulo/skill/contratos/SKILL.md": `---
-name: contratos
-description: Conocimiento del proceso de registro de contratos vigentes de Periferia (esquema del maestro, reglas RN1–RN7, pólizas y alertas). Úsalo al clasificar o registrar un contrato.
+    "modulo/skill/registro-proveedor/SKILL.md": `---
+name: registro-proveedor
+description: Conocimiento del proceso de registro de Periferia como proveedor (glosario, identificador tributario por país, soportes y vigencias, reglas RN1–RN5). Úsalo al llenar formularios de clientes.
 ---
 
-${leer("src/knowledge/contratos.md")}`,
-    "modulo/tools/contratos.ts": `/**
+${leer("src/knowledge/registro-proveedor.md")}`,
+    "modulo/tools/proveedor.ts": `/**
  * Herramientas del agente, importables sin el servidor.
- * Es un re-export de src/tools/contratos.ts: la app y el módulo usan exactamente el mismo código.
+ * Es un re-export de src/tools/proveedor.ts: la app y el módulo usan exactamente el mismo código.
  * Cada export es { description, args (zod), execute(args, ctx) → string JSON }.
  */
-export * from "../../src/tools/contratos.js";
+export * from "../../src/tools/proveedor.js";
 `,
   };
 }
