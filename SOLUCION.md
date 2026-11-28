@@ -45,7 +45,7 @@ API: `POST /api/session`, `POST /api/chat` → `{ reply, toolCalls[], needsConfi
 
 Bucle modelo → herramientas → modelo (`src/core/agent.ts`) con **tope de 25 iteraciones** y **tope de tokens por sesión**; argumentos validados con zod; herramientas que devuelven `{ ok, data | error }` y nunca lanzan; cada llamada visible en el chat, en `GET /api/sessions/:id`, en `out/log.jsonl` y en `out/<caso>/log.jsonl` (RN5). Errores del proveedor LLM en lenguaje claro sin matar la sesión.
 
-**Confirmación humana (RN4):** al quedar un paquete **listo para firma**, el caso queda pendiente y el agente termina el turno preguntando si confirma el envío (el front muestra la tarjeta naranja). Solo el siguiente mensaje del usuario confirma; `proveedor_simular_envio(confirmado=true)` verifica en el servidor que esa confirmación existió y, además, rechaza paquetes bloqueados.
+**Confirmación humana (RN4):** al armar el paquete, el caso queda pendiente de confirmación de envío y el agente termina el turno preguntando si confirma el envío (el front muestra la tarjeta naranja). Solo el siguiente mensaje del usuario confirma; `proveedor_simular_envio(confirmado=true)` verifica en el servidor que esa confirmación existió; si el paquete no está listo para firma, el envío simulado deja constancia de lo pendiente (PRD §11).
 
 ## 4. Elección del modelo
 
@@ -82,7 +82,7 @@ Gemini `gemini-4-hydrogen` (tier gratuito de AI Studio), con respaldo automátic
 | Las herramientas **recalculan** el mapeo desde el maestro aunque reciban `mapeo` | Generar el formulario con el `mapeo` que manda el modelo | El modelo no puede colar un valor que no esté en el maestro. |
 | Excel **generado** con las celdas exactas de `plantilla-celdas.json` | Exigir el .xlsx original del cliente | Los fixtures traen la plantilla como JSON; con el .xlsx real se escribiría sobre él (mismo código de celdas). |
 | PDF **generado** con pdf-lib en el orden de la plantilla | Rellenar un AcroForm | El PRD lo acepta (P1) y no hay PDF original en los fixtures. |
-| Envío **simulado** con doble barrera (confirmación en servidor + paquete listo) | Botón que envía directo | RN4 exige confirmación del usuario en el turno anterior; el modelo no puede auto-confirmarse. |
+| Envío **simulado** con doble barrera (confirmación del usuario registrada en el servidor; si el paquete no está listo, el envío deja constancia de lo pendiente) | Botón que envía directo | RN4 exige confirmación del usuario en el turno anterior; el modelo no puede auto-confirmarse. |
 
 ### Dependencias y por qué
 

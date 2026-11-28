@@ -51,7 +51,7 @@ for (const caso of [...casos, "xx-caso-inexistente"]) {
     if (p.checklist.bloqueos.length) console.log(`  bloqueos: ${p.checklist.bloqueos.join("; ")}`);
   }
   // RN4: el envío solo con confirmación explícita del usuario
-  if (p?.listo_para_firma) {
+  if (p) { // RN4: cualquier envío exige confirmación explícita del usuario
     const sin = await call("simular_envio", { caso, confirmado: true });
     console.log(`  · simular_envio(confirmado=true) sin confirmación del usuario → ${sin.ok ? "¡enviado!" : `rechazado ✓ (${sin.error})`}`);
     console.log(`  👤 usuario: "Confirmo el envío de ${caso}"`);

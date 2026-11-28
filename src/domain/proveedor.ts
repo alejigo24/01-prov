@@ -228,8 +228,9 @@ export async function armarPaquete(directory: string, sol: Solicitud, mapeo: Map
   return { ruta: rel(dirPaquete), listo_para_firma: listo, checklist: { soportes, bloqueos, faltantes: mapeo.faltantes.map((f) => f.etiqueta), requiere_confirmacion: mapeo.requiere_confirmacion.map((f) => `${f.etiqueta}: ${f.nota}`) }, formulario: form.ok ? form.data : { error: form.error } };
 }
 
-export function simularEnvio(directory: string, sol: Solicitud) {
+export function simularEnvio(directory: string, sol: Solicitud, pendientes: string[] = []) {
   const f = outCaso(directory, sol.caso, "ENVIO-SIMULADO.md");
-  writeFileSync(f, [`# Envío simulado — ${sol.caso}`, "", `- Fecha: ${new Date().toISOString()}`, `- Para: ${sol.de}`, `- Contenido: out/${sol.caso}/paquete/ (formulario, soportes, checklist, borrador de correo)`, "- Confirmado por: analista (confirmación explícita en el chat)", "", "En producción aquí se enviaría el correo o se entregaría a firma; en el reto solo se escribe este archivo.", ""].join("\n"));
+  writeFileSync(f, [`# Envío simulado — ${sol.caso}`, "", `- Fecha: ${new Date().toISOString()}`, `- Para: ${sol.de}`, `- Contenido: out/${sol.caso}/paquete/ (formulario, soportes, checklist, borrador de correo)`, "- Confirmado por: analista (confirmación explícita en el chat)",
+    `- Estado del paquete: ${pendientes.length ? `NO listo para firma — pendiente: ${pendientes.join("; ")}` : "listo para firma"}`, "", "En producción aquí se enviaría el correo o se entregaría a firma; en el reto solo se escribe este archivo.", ""].join("\n"));
   return f.slice(directory.length).replace(/^[\\/]/, "").replace(/\\/g, "/");
 }

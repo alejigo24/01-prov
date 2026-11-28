@@ -79,7 +79,7 @@ export const armar_paquete = tool({
       if (!m.ok) return errJson(m.error);
       const p = await armar(ctx.directory, s.data, m.data, hoy ?? hoyDefecto());
       fechaUsada.set(`${ctx.sessionId}:${c}`, hoy ?? hoyDefecto()); // simular_envio evalúa con la misma fecha
-      if (p.listo_para_firma) marcarPendiente(ctx.sessionId, c); // el envío requiere confirmación explícita (RN4)
+      marcarPendiente(ctx.sessionId, c); // cualquier envío requiere confirmación explícita (RN4)
       return okJson(p);
     });
   },
@@ -99,12 +99,12 @@ export const simular_envio = tool({
       const m = mapear(ctx.directory, s.data);
       if (!m.ok) return errJson(m.error);
       const p = await armar(ctx.directory, s.data, m.data, hoy ?? fechaUsada.get(`${ctx.sessionId}:${c}`) ?? hoyDefecto());
-      if (!p.listo_para_firma) return errJson(`El paquete no está listo para firma: ${p.checklist.bloqueos.join("; ")}.`);
+      // RN3 bloquea "listo para firma", no el envío simulado: si el usuario confirma, se envía dejando constancia de lo pendiente (PRD §11).
       if (!confirmado || !estaConfirmado(ctx.sessionId, c)) {
         marcarPendiente(ctx.sessionId, c);
         return errJson("requiere confirmación explícita", { requiere_confirmacion: true, caso: c, confirmaciones: [{ codigo: "RN4", detalle: `Enviar el paquete de ${s.data.cliente} a ${s.data.de}` }] });
       }
-      return okJson({ ruta: simular(ctx.directory, s.data) });
+      return okJson({ ruta: simular(ctx.directory, s.data, p.checklist.bloqueos), listo_para_firma: p.listo_para_firma, pendientes: p.checklist.bloqueos });
     });
   },
 });
