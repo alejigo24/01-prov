@@ -1,42 +1,12 @@
 {
   "id": "pa-logistica-istmo",
-  "cliente": "Logística Istmo Corp.",
+  "de": "vendors@logisticaistmo-ficticia.pa",
+  "para": "recepcion@periferia-ficticia.com",
+  "asunto": "Alta de proveedor en portal VendorHub",
+  "fecha": "2026-09-01",
   "pais": "PA",
-  "formato": "pdf",
-  "fecha_solicitud": "2026-05-28",
-  "fecha_limite": "2026-06-15",
-  "contacto_cliente": "compras@logisticaistmo.com",
-  "campos_solicitados": [
-    "Legal name",
-    "Identificación fiscal",
-    "Dirección fiscal",
-    "Website",
-    "Business activity",
-    "Incorporation date",
-    "Legal representative",
-    "Cargo",
-    "Bank",
-    "Account type",
-    "Account number",
-    "Correo electrónico de facturación",
-    "Tamaño de la empresa"
-  ],
-  "soportes_requeridos": [
-    {
-      "tipo": "camara_comercio",
-      "vigencia_maxima_dias": 30
-    },
-    {
-      "tipo": "estados_financieros",
-      "vigencia_maxima_dias": 365
-    },
-    {
-      "tipo": "parafiscales",
-      "vigencia_maxima_dias": 30
-    },
-    {
-      "tipo": "cedula_representante",
-      "vigencia_maxima_dias": null
-    }
-  ]
+  "cliente": "Logística del Istmo S.A.",
+  "formato": "portal",
+  "cuerpo": "Estimado proveedor,\n\nSu alta debe realizarse en nuestro portal https://vendorhub.logisticaistmo-ficticia.pa. Las credenciales de acceso fueron enviadas por separado al correo del representante legal. Deberá completar los campos del formulario en línea y cargar certificado de existencia y registro tributario.\n\nSoporte a proveedores",
+  "adjuntos": []
 }

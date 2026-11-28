@@ -1,87 +1,104 @@
 [
   {
-    "etiqueta": "Nombre o razón social",
-    "hoja": "Registro",
-    "celda": "B4"
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B3",
+    "etiqueta": "Razón social",
+    "celda_valor": "C3"
   },
   {
-    "etiqueta": "NIT sin DV",
-    "hoja": "Registro",
-    "celda": "B5"
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B4",
+    "etiqueta": "NIT",
+    "celda_valor": "C4"
   },
   {
-    "etiqueta": "DV",
-    "hoja": "Registro",
-    "celda": "D5"
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B5",
+    "etiqueta": "Dígito de verificación",
+    "celda_valor": "C5"
   },
   {
-    "etiqueta": "Dirección principal",
-    "hoja": "Registro",
-    "celda": "B6"
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B6",
+    "etiqueta": "Dirección",
+    "celda_valor": "C6"
   },
   {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B7",
     "etiqueta": "Ciudad",
-    "hoja": "Registro",
-    "celda": "B7"
+    "celda_valor": "C7"
   },
   {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B8",
+    "etiqueta": "Código postal",
+    "celda_valor": "C8"
+  },
+  {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B9",
     "etiqueta": "Teléfono",
-    "hoja": "Registro",
-    "celda": "D7"
+    "celda_valor": "C9"
   },
   {
-    "etiqueta": "Correo para facturas",
-    "hoja": "Registro",
-    "celda": "B8"
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B10",
+    "etiqueta": "Correo electrónico",
+    "celda_valor": "C10"
   },
   {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B11",
+    "etiqueta": "Representante legal",
+    "celda_valor": "C11"
+  },
+  {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B12",
+    "etiqueta": "Cédula del representante legal",
+    "celda_valor": "C12"
+  },
+  {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B13",
+    "etiqueta": "Actividad económica",
+    "celda_valor": "C13"
+  },
+  {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B14",
     "etiqueta": "Código CIIU",
-    "hoja": "Registro",
-    "celda": "B9"
+    "celda_valor": "C14"
   },
   {
+    "hoja": "Datos Proveedor",
+    "celda_etiqueta": "B15",
     "etiqueta": "Régimen tributario",
-    "hoja": "Registro",
-    "celda": "B10"
+    "celda_valor": "C15"
   },
   {
-    "etiqueta": "¿Es gran contribuyente?",
-    "hoja": "Registro",
-    "celda": "B11"
-  },
-  {
-    "etiqueta": "¿Es autorretenedor?",
-    "hoja": "Registro",
-    "celda": "D11"
-  },
-  {
-    "etiqueta": "Nombre del representante legal",
-    "hoja": "Registro",
-    "celda": "B13"
-  },
-  {
-    "etiqueta": "Cédula representante legal",
-    "hoja": "Registro",
-    "celda": "B14"
-  },
-  {
+    "hoja": "Datos Bancarios",
+    "celda_etiqueta": "B3",
     "etiqueta": "Banco",
-    "hoja": "Registro",
-    "celda": "B16"
+    "celda_valor": "C3"
   },
   {
+    "hoja": "Datos Bancarios",
+    "celda_etiqueta": "B4",
     "etiqueta": "Tipo de cuenta",
-    "hoja": "Registro",
-    "celda": "D16"
+    "celda_valor": "C4"
   },
   {
-    "etiqueta": "No. cuenta",
-    "hoja": "Registro",
-    "celda": "B17"
+    "hoja": "Datos Bancarios",
+    "celda_etiqueta": "B5",
+    "etiqueta": "Número de cuenta",
+    "celda_valor": "C5"
   },
   {
+    "hoja": "Datos Bancarios",
+    "celda_etiqueta": "B6",
     "etiqueta": "Titular de la cuenta",
-    "hoja": "Registro",
-    "celda": "B18"
+    "celda_valor": "C6"
   }
 ]

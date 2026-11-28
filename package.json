@@ -1,12 +1,13 @@
 {
-  "name": "reto-01-proveedores",
+  "name": "agente-registro-proveedor",
   "version": "1.0.0",
-  "description": "",
+  "description": "Agente conversacional de registro como proveedor — reto técnico 01",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "demo": "tsx demo.ts",
     "typecheck": "tsc --noEmit",
+    "prueba:chat": "tsx scripts/prueba-chat.ts",
     "gemini:models": "tsx scripts/gemini-models.ts"
   },
   "keywords": [],

@@ -1,157 +1,40 @@
 {
-  "razon_social": [
-    "Razón social",
-    "Nombre o razón social",
-    "Nombre de la empresa",
-    "Company name",
-    "Legal name",
-    "Denominación social",
-    "Nombre del proveedor"
-  ],
-  "nit": [
-    "NIT",
-    "Número de identificación tributaria",
-    "RUC",
-    "RTN",
-    "Tax ID",
-    "Identificación fiscal",
-    "No. de identificación",
-    "NIT sin DV"
-  ],
-  "dv": [
-    "DV",
-    "Dígito de verificación"
-  ],
-  "nit_completo": [
-    "NIT con DV",
-    "NIT completo",
-    "Identificación tributaria (con DV)"
-  ],
-  "direccion": [
-    "Dirección",
-    "Dirección principal",
-    "Domicilio",
-    "Address",
-    "Dirección fiscal"
-  ],
-  "ciudad": [
-    "Ciudad",
-    "City",
-    "Municipio"
-  ],
-  "pais": [
-    "País",
-    "Country"
-  ],
-  "telefono": [
-    "Teléfono",
-    "Teléfono fijo",
-    "Phone",
-    "Teléfono de contacto"
-  ],
-  "email_facturacion": [
-    "Correo de facturación",
-    "Email facturación electrónica",
-    "Correo para facturas",
-    "Billing email"
-  ],
-  "email_notificaciones": [
-    "Correo de notificaciones",
-    "Email",
-    "Correo electrónico",
-    "E-mail de contacto"
-  ],
-  "actividad_economica_ciiu": [
-    "Actividad económica",
-    "Código CIIU",
-    "CIIU",
-    "Giro del negocio",
-    "Business activity"
-  ],
-  "regimen_tributario": [
-    "Régimen tributario",
-    "Régimen",
-    "Tipo de contribuyente"
-  ],
-  "gran_contribuyente": [
-    "¿Es gran contribuyente?",
-    "Gran contribuyente"
-  ],
-  "autorretenedor": [
-    "¿Es autorretenedor?",
-    "Autorretenedor"
-  ],
-  "representante_legal_nombre": [
-    "Representante legal",
-    "Nombre del representante legal",
-    "Legal representative",
-    "Apoderado"
-  ],
-  "representante_legal_documento": [
-    "Documento del representante legal",
-    "Cédula representante legal",
-    "No. identificación representante",
-    "ID representante"
-  ],
-  "representante_legal_cargo": [
-    "Cargo del representante",
-    "Cargo"
-  ],
-  "contacto_comercial_nombre": [
-    "Contacto comercial",
-    "Nombre contacto comercial",
-    "Sales contact"
-  ],
-  "contacto_comercial_email": [
-    "Correo contacto comercial",
-    "Email contacto comercial"
-  ],
-  "contacto_comercial_telefono": [
-    "Teléfono contacto comercial"
-  ],
-  "banco": [
-    "Banco",
-    "Entidad bancaria",
-    "Bank"
-  ],
-  "tipo_cuenta": [
-    "Tipo de cuenta",
-    "Account type"
-  ],
-  "numero_cuenta": [
-    "Número de cuenta",
-    "No. cuenta",
-    "Cuenta bancaria",
-    "Account number"
-  ],
-  "titular_cuenta": [
-    "Titular de la cuenta",
-    "Beneficiario",
-    "Account holder"
-  ],
-  "swift": [
-    "SWIFT",
-    "Código SWIFT",
-    "BIC"
-  ],
-  "tamano_empresa": [
-    "Tamaño de la empresa",
-    "Tamaño empresa",
-    "Clasificación empresarial"
-  ],
-  "fecha_constitucion": [
-    "Fecha de constitución",
-    "Fecha de creación",
-    "Incorporation date"
-  ],
-  "numero_empleados": [
-    "Número de empleados",
-    "No. empleados",
-    "Number of employees"
-  ],
-  "sitio_web": [
-    "Sitio web",
-    "Página web",
-    "Website"
-  ]
+  "Razón social": "razon_social",
+  "Nombre de la empresa": "razon_social",
+  "Nombre o razón social del proveedor": "razon_social",
+  "Tipo de sociedad": "tipo_sociedad",
+  "NIT": "nit",
+  "RUC": "nit",
+  "RTN": "nit",
+  "Identificación tributaria": "nit",
+  "Número de identificación fiscal": "nit",
+  "Dígito de verificación": "digito_verificacion",
+  "Dirección": "direccion",
+  "Domicilio fiscal": "direccion",
+  "Ciudad": "ciudad",
+  "Departamento / Provincia": "departamento",
+  "País": "pais",
+  "Código postal": "codigo_postal",
+  "Teléfono": "telefono",
+  "Correo electrónico": "contacto_comercial.email",
+  "Página web": "sitio_web",
+  "Fecha de constitución": "fecha_constitucion",
+  "Matrícula mercantil": "matricula_mercantil",
+  "Actividad económica": "actividad_economica",
+  "Código CIIU": "ciiu_principal",
+  "Régimen tributario": "regimen_tributario",
+  "Número de empleados": "numero_empleados",
+  "Ingresos anuales": "ingresos_ultimo_ano.valor",
+  "Representante legal": "representante_legal.nombre",
+  "Cédula del representante legal": "representante_legal.identificacion",
+  "Cargo del representante legal": "representante_legal.cargo",
+  "Contacto comercial": "contacto_comercial.nombre",
+  "Teléfono contacto comercial": "contacto_comercial.telefono",
+  "Contacto financiero": "contacto_financiero.nombre",
+  "Correo de facturación": "contacto_financiero.email",
+  "Banco": "banco.nombre",
+  "Tipo de cuenta": "banco.tipo_cuenta",
+  "Número de cuenta": "banco.numero_cuenta",
+  "Titular de la cuenta": "banco.titular",
+  "SWIFT": "banco.swift"
 }

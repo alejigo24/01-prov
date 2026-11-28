@@ -1,72 +1,68 @@
 [
   {
-    "etiqueta": "Company name",
     "hoja": "Registro",
-    "celda": "C3"
+    "celda_etiqueta": "A2",
+    "etiqueta": "Razón social",
+    "celda_valor": "B2"
   },
   {
-    "etiqueta": "Tax ID",
     "hoja": "Registro",
-    "celda": "C4"
+    "celda_etiqueta": "A3",
+    "etiqueta": "RTN",
+    "celda_valor": "B3"
   },
   {
-    "etiqueta": "Address",
     "hoja": "Registro",
-    "celda": "C5"
+    "celda_etiqueta": "A4",
+    "etiqueta": "País",
+    "celda_valor": "B4"
   },
   {
-    "etiqueta": "City",
     "hoja": "Registro",
-    "celda": "C6"
+    "celda_etiqueta": "A5",
+    "etiqueta": "Dirección",
+    "celda_valor": "B5"
   },
   {
-    "etiqueta": "Country",
     "hoja": "Registro",
-    "celda": "C7"
+    "celda_etiqueta": "A6",
+    "etiqueta": "Teléfono",
+    "celda_valor": "B6"
   },
   {
-    "etiqueta": "Legal representative",
     "hoja": "Registro",
-    "celda": "C9"
+    "celda_etiqueta": "A7",
+    "etiqueta": "Correo electrónico",
+    "celda_valor": "B7"
   },
   {
-    "etiqueta": "Sales contact",
     "hoja": "Registro",
-    "celda": "C10"
+    "celda_etiqueta": "A8",
+    "etiqueta": "Representante legal",
+    "celda_valor": "B8"
   },
   {
-    "etiqueta": "Email contacto comercial",
     "hoja": "Registro",
-    "celda": "C11"
+    "celda_etiqueta": "A9",
+    "etiqueta": "Fecha de constitución",
+    "celda_valor": "B9"
   },
   {
-    "etiqueta": "Bank",
     "hoja": "Registro",
-    "celda": "C13"
+    "celda_etiqueta": "A10",
+    "etiqueta": "Número de empleados",
+    "celda_valor": "B10"
   },
   {
-    "etiqueta": "Account number",
     "hoja": "Registro",
-    "celda": "C14"
+    "celda_etiqueta": "A11",
+    "etiqueta": "Ingresos anuales",
+    "celda_valor": "B11"
   },
   {
-    "etiqueta": "BIC",
     "hoja": "Registro",
-    "celda": "C15"
-  },
-  {
-    "etiqueta": "Number of employees",
-    "hoja": "Registro",
-    "celda": "C17"
-  },
-  {
-    "etiqueta": "Licencia de operación municipal",
-    "hoja": "Registro",
-    "celda": "C18"
-  },
-  {
-    "etiqueta": "Póliza de responsabilidad civil",
-    "hoja": "Registro",
-    "celda": "C19"
+    "celda_etiqueta": "A12",
+    "etiqueta": "Referencias comerciales",
+    "celda_valor": "B12"
   }
 ]

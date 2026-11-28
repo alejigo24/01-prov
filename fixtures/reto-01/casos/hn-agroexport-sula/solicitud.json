@@ -1,43 +1,14 @@
 {
   "id": "hn-agroexport-sula",
-  "cliente": "Agroexportadora del Valle de Sula S. de R.L.",
+  "de": "administracion@agroexportsula-ficticia.hn",
+  "para": "recepcion@periferia-ficticia.com",
+  "asunto": "Registro de proveedor extranjero",
+  "fecha": "2026-08-29",
   "pais": "HN",
-  "formato": "excel",
-  "fecha_solicitud": "2026-05-27",
-  "fecha_limite": "2026-06-12",
-  "contacto_cliente": "compras@agroexportsula.com",
-  "campos_solicitados": [
-    "Company name",
-    "Tax ID",
-    "Address",
-    "City",
-    "Country",
-    "Legal representative",
-    "Sales contact",
-    "Email contacto comercial",
-    "Bank",
-    "Account number",
-    "BIC",
-    "Number of employees",
-    "Licencia de operación municipal",
-    "Póliza de responsabilidad civil"
-  ],
-  "soportes_requeridos": [
-    {
-      "tipo": "camara_comercio",
-      "vigencia_maxima_dias": 60
-    },
-    {
-      "tipo": "rut",
-      "vigencia_maxima_dias": 365
-    },
-    {
-      "tipo": "estados_financieros",
-      "vigencia_maxima_dias": 365
-    },
-    {
-      "tipo": "poliza_rc",
-      "vigencia_maxima_dias": 365
-    }
+  "cliente": "Agroexport Sula S. de R.L.",
+  "formato": "xlsx",
+  "cuerpo": "Buen día,\n\nFavor completar la hoja de registro adjunta para proveedores extranjeros. Requerimos constancia de existencia de la empresa, registro tributario de su país y constancia de pago de obligaciones laborales.\n\nAtentamente,\nAdministración",
+  "adjuntos": [
+    "Registro_Proveedor_Extranjero.xlsx"
   ]
 }

@@ -1,54 +1,38 @@
 [
   {
-    "etiqueta": "Legal name",
-    "campo": "legal_name"
+    "etiqueta": "Nombre o razón social del proveedor",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Identificación fiscal",
-    "campo": "tax_id"
+    "etiqueta": "RUC",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Dirección fiscal",
-    "campo": "address"
+    "etiqueta": "Dirección",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Website",
-    "campo": "website"
+    "etiqueta": "Teléfono",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Business activity",
-    "campo": "activity"
+    "etiqueta": "Correo electrónico",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Incorporation date",
-    "campo": "incorporation"
+    "etiqueta": "Representante legal",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Legal representative",
-    "campo": "legal_rep"
+    "etiqueta": "Banco",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Cargo",
-    "campo": "rep_title"
+    "etiqueta": "Número de cuenta",
+    "obligatorio": true
   },
   {
-    "etiqueta": "Bank",
-    "campo": "bank"
-  },
-  {
-    "etiqueta": "Account type",
-    "campo": "account_type"
-  },
-  {
-    "etiqueta": "Account number",
-    "campo": "account_number"
-  },
-  {
-    "etiqueta": "Correo electrónico de facturación",
-    "campo": "billing_email"
-  },
-  {
-    "etiqueta": "Tamaño de la empresa",
-    "campo": "size"
+    "etiqueta": "SWIFT",
+    "obligatorio": true
   }
 ]

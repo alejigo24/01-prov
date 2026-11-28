@@ -1,46 +1,14 @@
 {
   "id": "co-industrias-delta",
-  "cliente": "Industrias Delta S.A.",
+  "de": "compras@industrias-delta-ficticia.com",
+  "para": "recepcion@periferia-ficticia.com",
+  "asunto": "Solicitud de registro como proveedor - Periferia IT Group",
+  "fecha": "2026-08-25",
   "pais": "CO",
-  "formato": "excel",
-  "fecha_solicitud": "2026-05-25",
-  "fecha_limite": "2026-06-05",
-  "contacto_cliente": "compras@industriasdelta.com",
-  "campos_solicitados": [
-    "Nombre o razón social",
-    "NIT sin DV",
-    "DV",
-    "Dirección principal",
-    "Ciudad",
-    "Teléfono",
-    "Correo para facturas",
-    "Código CIIU",
-    "Régimen tributario",
-    "¿Es gran contribuyente?",
-    "¿Es autorretenedor?",
-    "Nombre del representante legal",
-    "Cédula representante legal",
-    "Banco",
-    "Tipo de cuenta",
-    "No. cuenta",
-    "Titular de la cuenta"
-  ],
-  "soportes_requeridos": [
-    {
-      "tipo": "camara_comercio",
-      "vigencia_maxima_dias": 30
-    },
-    {
-      "tipo": "rut",
-      "vigencia_maxima_dias": 365
-    },
-    {
-      "tipo": "certificacion_bancaria",
-      "vigencia_maxima_dias": 30
-    },
-    {
-      "tipo": "parafiscales",
-      "vigencia_maxima_dias": 30
-    }
+  "cliente": "Industrias Delta S.A.S.",
+  "formato": "xlsx",
+  "cuerpo": "Buenos días,\n\nPara continuar con la creación de Periferia como proveedor en nuestro sistema, agradecemos diligenciar el formato adjunto (Formato_Proveedores_v3.xlsx) y remitirlo firmado por el representante legal junto con: Cámara de Comercio no mayor a 30 días, RUT actualizado, certificación bancaria y estados financieros del último año.\n\nQuedamos atentos.\nÁrea de Compras - Industrias Delta",
+  "adjuntos": [
+    "Formato_Proveedores_v3.xlsx"
   ]
 }
