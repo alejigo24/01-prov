@@ -68,8 +68,12 @@ export function leerSolicitud(directory: string, caso: string): Resultado<Solici
     if (!c.success) return { ok: false, error: "plantilla-campos.json corrupta: no tiene la forma { etiqueta, obligatorio }[]." };
     campos = c.data;
   } else {
-    // Portal: no hay plantilla; se infieren los campos estándar de un alta de proveedor desde el glosario mínimo.
-    campos = ["Razón social", "Identificación tributaria", "Dirección", "Teléfono", "Correo electrónico", "Representante legal"].map((etiqueta) => ({ etiqueta, obligatorio: true }));
+    // Portal: si el cliente compartió la lista de campos del portal (plantilla-campos.json) se usa tal cual;
+    // si no, se proponen los campos estándar de un alta de proveedor.
+    const p = existsSync(join(dir, "plantilla-campos.json")) ? leerJson(join(dir, "plantilla-campos.json")) : null;
+    const c = p?.ok ? z.array(CampoPdfSchema).safeParse(p.data) : null;
+    if (c?.success) { plantilla = "plantilla-campos.json"; campos = c.data; }
+    else campos = ["Razón social", "Identificación tributaria", "Dirección", "Teléfono", "Correo electrónico", "Representante legal"].map((etiqueta) => ({ etiqueta, obligatorio: true }));
   }
   const se = leerJson(join(dir, "soportes-exigidos.json"));
   const soportes = se.ok ? z.array(z.string()).catch([]).parse(se.data) : [];

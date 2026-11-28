@@ -65,7 +65,7 @@ Gemini `gemini-4-hydrogen` (tier gratuito de AI Studio), con respaldo automátic
 | co-industrias-delta | xlsx | 17 | 0 | 0 | ✅ | Todo en el maestro; envío solo tras confirmar |
 | ec-corp-andina | pdf | 13 | 1 (N.º contribuyente especial) | 1 (RUC → identificador extranjero) | ⛔ | Falta `certificado_cumplimiento_tributario` |
 | hn-agroexport-sula | xlsx | 9 | 1 (Referencias comerciales) | 1 (RTN) | ⛔ | `parafiscales` vencido (2026-08-31) |
-| pa-logistica-istmo | portal | 5 | 0 | 1 (Identificación tributaria → RUC) | ✅ | Formato no soportado → `valores-portal.md` |
+| pa-logistica-istmo | portal | 8 | 0 | 1 (RUC → identificador extranjero) | ✅ | Formato no soportado → `valores-portal.md` con los 9 campos de su plantilla (incluye los bancarios que pidió) |
 
 ## 5. Diseño del portal web (formato "portal con usuario y contraseña")
 
@@ -100,9 +100,10 @@ Sin base de datos ni frameworks de agentes: el ciclo del agente son ~150 líneas
 
 ## 7. Supuestos
 
-- **Fecha de ejecución** para vigencias: argumento `hoy` de `proveedor_armar_paquete`, o `FECHA_EJECUCION`, o la fecha del sistema. La demo usa 2026-09-01 (periodo de los fixtures) para ser determinista.
+- **Fecha de ejecución** para vigencias: argumento `hoy` de `proveedor_armar_paquete`, o `FECHA_EJECUCION` (configurada en 2026-09-01 en el despliegue, periodo de los fixtures), o la fecha del sistema. `proveedor_simular_envio` reutiliza la fecha con la que se armó el paquete. La demo usa 2026-09-01 para ser determinista.
+- Confirmación de envío: "envía", "sí", "confirmo", "procede"… al inicio del mensaje (PRD §11); una pregunta no confirma.
 - Los soportes del repositorio son de Periferia (emitidos en CO) y se aceptan para clientes de otros países; la equivalencia legal (p. ej. "constancia de pago de obligaciones laborales" = parafiscales) la confirma la persona.
-- Portal sin plantilla: se proponen los campos estándar de un alta (razón social, identificación tributaria, dirección, teléfono, correo, representante legal); "Identificación tributaria" es ambigua → RUC en PA.
+- Portal: se usan los campos que el cliente compartió en `plantilla-campos.json`; si un portal no trae lista, se proponen los campos estándar de un alta (razón social, identificación tributaria, dirección, teléfono, correo, representante legal).
 - `País` se llena con el código del maestro (`CO`).
 - Un campo con requiere_confirmacion **no** bloquea "listo para firma" (solo soportes vencidos/ausentes lo bloquean, RN3), pero aparece en el checklist.
 

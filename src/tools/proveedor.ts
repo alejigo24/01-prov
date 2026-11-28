@@ -2,7 +2,12 @@
  * Herramientas del agente de Registro como Proveedor (PRD 6.2). Cada export → `proveedor_<export>`.
  * Son la ÚNICA fuente de valores que el agente puede afirmar. Importables desde demo.ts sin servidor.
  */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
+
+/** Fecha de ejecución usada al armar cada paquete (por sesión), para que el envío evalúe vigencias igual. */
+const fechaUsada = new Map<string, string>();
 import { errJson, okJson, tool } from "../core/tool.js";
 import { estaConfirmado, marcarPendiente } from "../core/confirmaciones.js";
 import { armarPaquete as armar, generarFormulario as generar, leerSolicitud, logCaso, mapearCampos as mapear, simularEnvio as simular, type CampoSolicitado } from "../domain/proveedor.js";
@@ -13,7 +18,11 @@ const hoyDefecto = () => process.env.FECHA_EJECUCION ?? new Date().toISOString()
 /** Ejecuta y deja RN5 (out/<caso>/log.jsonl) sin importar el resultado. */
 async function conLog(directory: string, c: string, herramienta: string, fn: () => Promise<string>): Promise<string> {
   const r = await fn();
-  try { const j = JSON.parse(r) as { ok: boolean; error?: string }; if (/^[a-z]{2}-[a-z0-9-]+$/.test(c)) logCaso(directory, c, herramienta, j.ok, j.ok ? "ok" : String(j.error).slice(0, 200)); } catch { /* sin log */ }
+  try {
+    const j = JSON.parse(r) as { ok: boolean; error?: string };
+    // Solo casos que existen: un caso inexistente no debe crear carpetas en out/.
+    if (existsSync(join(directory, process.env.FIXTURES_DIR ?? "fixtures", "reto-01", "casos", c))) logCaso(directory, c, herramienta, j.ok, j.ok ? "ok" : String(j.error).slice(0, 200));
+  } catch { /* sin log */ }
   return r;
 }
 
@@ -69,6 +78,7 @@ export const armar_paquete = tool({
       const m = mapear(ctx.directory, s.data);
       if (!m.ok) return errJson(m.error);
       const p = await armar(ctx.directory, s.data, m.data, hoy ?? hoyDefecto());
+      fechaUsada.set(`${ctx.sessionId}:${c}`, hoy ?? hoyDefecto()); // simular_envio evalúa con la misma fecha
       if (p.listo_para_firma) marcarPendiente(ctx.sessionId, c); // el envío requiere confirmación explícita (RN4)
       return okJson(p);
     });
@@ -77,14 +87,18 @@ export const armar_paquete = tool({
 
 export const simular_envio = tool({
   description: "Simula el envío del paquete (escribe out/<caso>/ENVIO-SIMULADO.md) solo si está listo para firma y el usuario confirmó explícitamente en su último mensaje.",
-  args: { caso, confirmado: z.boolean().describe("true SOLO si el usuario confirmó el envío en su último mensaje") },
-  async execute({ caso: c, confirmado }, ctx) {
+  args: {
+    caso,
+    confirmado: z.boolean().describe("true SOLO si el usuario confirmó el envío en su último mensaje"),
+    hoy: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Fecha de ejecución YYYY-MM-DD (por defecto la usada al armar el paquete)"),
+  },
+  async execute({ caso: c, confirmado, hoy }, ctx) {
     return conLog(ctx.directory, c, "proveedor_simular_envio", async () => {
       const s = leerSolicitud(ctx.directory, c);
       if (!s.ok) return errJson(s.error);
       const m = mapear(ctx.directory, s.data);
       if (!m.ok) return errJson(m.error);
-      const p = await armar(ctx.directory, s.data, m.data, hoyDefecto());
+      const p = await armar(ctx.directory, s.data, m.data, hoy ?? fechaUsada.get(`${ctx.sessionId}:${c}`) ?? hoyDefecto());
       if (!p.listo_para_firma) return errJson(`El paquete no está listo para firma: ${p.checklist.bloqueos.join("; ")}.`);
       if (!confirmado || !estaConfirmado(ctx.sessionId, c)) {
         marcarPendiente(ctx.sessionId, c);
