@@ -84,6 +84,20 @@ Gemini `gemini-4-hydrogen` (tier gratuito de AI Studio), con respaldo automátic
 | PDF **generado** con pdf-lib en el orden de la plantilla | Rellenar un AcroForm | El PRD lo acepta (P1) y no hay PDF original en los fixtures. |
 | Envío **simulado** con doble barrera (confirmación en servidor + paquete listo) | Botón que envía directo | RN4 exige confirmación del usuario en el turno anterior; el modelo no puede auto-confirmarse. |
 
+### Dependencias y por qué
+
+| Dependencia | Para qué / alternativa descartada |
+|---|---|
+| `zod` | Obligatorio por el PRD: esquemas de argumentos de herramientas, del paquete/payload y validación antes de ejecutar. |
+| `hono + @hono/node-server` | Servidor HTTP mínimo (≈ 15 kB), tipado, con middleware para el código de acceso y límites; corre igual en Node y Bun. Descartado Express (más pesado, sin tipos nativos) y Next.js (innecesario para una API + HTML plano). |
+| `@google/genai` | SDK oficial de Gemini (proveedor por defecto, tier gratuito): function calling y manejo de errores tipados (429/503) para rotar keys y modelos. |
+| `@anthropic-ai/sdk` | SDK oficial de Claude, proveedor alternativo seleccionable; demuestra que el adaptador `src/llm/` desacopla el proveedor del ciclo. |
+| `tsx + typescript` | Ejecutar TypeScript sin paso de compilación (`npm run dev`, `npm run demo`) y `tsc --noEmit` para verificar tipos en modo estricto. |
+| `exceljs` | Escribir `formulario.xlsx` en la hoja y celda exactas de la plantilla (HU-3 P0), conservando formato si se usa el archivo original. |
+| `pdf-lib` | Generar `formulario.pdf` (HU-3 P1) sin dependencias nativas. |
+
+Sin base de datos ni frameworks de agentes: el ciclo del agente son ~150 líneas propias en `src/core/agent.ts`, para poder explicar cada línea.
+
 ## 7. Supuestos
 
 - **Fecha de ejecución** para vigencias: argumento `hoy` de `proveedor_armar_paquete`, o `FECHA_EJECUCION`, o la fecha del sistema. La demo usa 2026-09-01 (periodo de los fixtures) para ser determinista.
