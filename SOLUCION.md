@@ -104,6 +104,7 @@ Supuestos por caso procesado en chat: ~5 llamadas, ~8.000 tokens de entrada por 
 
 ## 9. Consideraciones de producción
 
+- **Protección del despliegue público:** las keys solo viven en variables del servidor (nunca llegan al navegador ni al repositorio). Para que un tercero no agote la cuota usando el chat: límite de mensajes por IP y global por hora (`RATE_LIMIT_PER_HOUR`, `RATE_LIMIT_GLOBAL_PER_HOUR`), límite de sesiones nuevas, mensajes de máximo 4.000 caracteres y código de acceso opcional (`ACCESS_CODE`) que entrega una cookie HttpOnly firmada con HMAC y también protege los archivos de `/out`. Implementado en `src/core/guard.ts`.
 - **Repositorio vivo:** datos maestros en una base (o lista SharePoint) con responsable por campo (Jurídica, Tesorería, Contabilidad) y alertas automáticas de soportes por vencer (por ejemplo, renovar la Cámara de Comercio cada 30 días).
 - **Firma electrónica:** integrar DocuSign o Adobe Sign para el representante legal; el estado del paquete pasa a FIRMADO con trazabilidad.
 - **Formularios reales:** soportar PDF escaneados sin AcroForm (posicionar texto por coordenadas o usar visión) y Excel con validaciones o listas desplegables (respetar los valores permitidos).
