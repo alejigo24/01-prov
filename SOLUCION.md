@@ -1,124 +1,124 @@
-# SOLUCIÓN — Reto 1: Agente de Registro de Proveedor
+# SOLUCIÓN — Reto 01 · Agente conversacional "Registro como Proveedor"
 
-> Agente conversacional en TypeScript (Node 20+) que lee las solicitudes de registro de proveedor de los clientes, cruza cada campo con el repositorio maestro de Periferia mediante un glosario de sinónimos, verifica la vigencia de los soportes, diligencia el formulario (Excel o PDF, sobre la plantilla del cliente cuando existe) y arma el paquete listo para la firma del representante legal.
-
-- **URL pública:** `<<pegar URL de Railway>>`
-- **Repositorio:** `<<pegar URL de GitHub>>`
-- **Verificación sin LLM:** `npm run demo`
+- **Link de prueba:** `<<URL_RAILWAY>>` (código de acceso en el [README](README.md))
+- **Repositorio:** https://github.com/alejigo24/01-prov
+- **Verificación sin modelo:** `npm install && npm run demo`
 
 ---
 
-## 1. Arquitectura
+## 1. Problema en una frase
+
+Cada cliente pide a Periferia registrarse como proveedor con su propio formulario (Excel, PDF o portal) y el **área administrativa** transcribe a mano los mismos datos del repositorio maestro y persigue soportes vencidos, lo que retrasa el alta y por tanto la **facturación** del área comercial.
+
+## 2. Arquitectura
 
 ```
-Frontend (public/index.html)  chat · tool calls · tarjeta de confirmación · costo · enlaces a /out
-        │  /api/chat  /api/confirm
-Backend Hono (src/server.ts)
-  ├─ src/core/agent.ts        ciclo del agente (Claude) + pausa human-in-the-loop
-  ├─ src/core/tool.ts         herramientas zod → JSON Schema, validación de entrada
-  ├─ agent/prompt.md          system prompt
-  ├─ src/tools/proveedor.ts   8 herramientas tipadas
-  └─ src/domain/
-       casos.ts               lectura de solicitudes/plantillas + mapeo con glosario
-       repositorio.ts         datos corporativos aplanados, DV del NIT, soportes y vigencias
-       formularios.ts         Excel (exceljs) · PDF AcroForm/generado (pdf-lib) · paquete .zip (jszip)
-fixtures/reto-01/             casos/ · repositorio/ (datos + soportes + índice) · glosario-campos.json
-out/formularios/  out/paquetes/  out/auditoria.jsonl
+┌───────────────────────┐   HTTP (JSON)   ┌──────────────────────────────────────────────────────┐
+│ Front: public/        │ ──────────────▶ │ Backend: src/server.ts (Hono, Node 20+)              │
+│ - historial del chat  │ ◀────────────── │  ├─ src/core/agent.ts   ciclo del agente (tope 25)   │
+│ - tarjeta por tool    │                 │  ├─ src/llm/            adaptador LLM (interfaz +    │
+│   call (args/result)  │                 │  │                      Gemini + Claude)             │
+│ - tarjeta naranja de  │                 │  ├─ src/core/confirmaciones.ts  RN4 (doble barrera)  │
+│   confirmación        │                 │  ├─ src/core/guard.ts   código de acceso + límites   │
+└───────────────────────┘                 │  └─ src/tools/proveedor.ts  herramientas proveedor_* │
+                                          │        └─ src/domain/proveedor.ts  solicitud, mapeo, │
+                                          │           formularios xlsx/pdf/portal, paquete       │
+                                          └──────────┬─────────────────────────┬────────────────┘
+                                                     │                         │
+                                        fixtures/reto-01 (solo lectura)   out/<caso>/ (escritura)
+                                                                          ├─ formulario.xlsx | .pdf | valores-portal.md
+                                                                          ├─ paquete/ (formulario, soportes,
+                                                                          │   checklist.md, borrador-correo.md)
+                                                                          ├─ ENVIO-SIMULADO.md (solo con confirmación)
+                                                                          └─ log.jsonl
 ```
 
-**Principio:** el LLM conversa, prioriza y explica; mapeo, vigencias, generación de archivos y armado del paquete son deterministas. Armar el paquete para firma exige **confirmación humana**, y la herramienta vuelve a validar que no haya pendientes (o que exista una justificación explícita).
+| Qué | Dónde |
+|---|---|
+| **Comportamiento** | `agent/prompt.md` |
+| **Conocimiento** (glosario, RN1–RN5, soportes, formatos) | `src/knowledge/registro-proveedor.md` (se concatena al system prompt) |
+| **Ejecución** | `src/tools/proveedor.ts` → `src/domain/proveedor.ts` |
 
-## 2. Ciclo del agente
+API: `POST /api/session`, `POST /api/chat` → `{ reply, toolCalls[], needsConfirmation, events[] }`, `GET /api/sessions/:id`, `GET /api/health` → `{ ok, provider, model }`.
 
-1. `POST /api/chat` → Claude `claude-opus-5-5` (thinking adaptativo, system prompt en caché) o Gemini, según el proveedor elegido, con las 8 herramientas.
-2. Las lecturas y los borradores (`leer_caso`, `mapear_campos`, `verificar_soportes`, `generar_formulario`, `redactar_correo_envio`…) se ejecutan directamente.
-3. `armar_paquete` pausa el ciclo y el chat muestra una tarjeta con campos completos/pendientes, soportes vencidos y justificación.
-4. `POST /api/confirm` → se ejecuta o se informa el rechazo al modelo. Límite de 15 iteraciones, costo visible y errores de API controlados.
+## 3. Ciclo del agente
 
-## 3. Mapeo de campos con el glosario
+Bucle modelo → herramientas → modelo (`src/core/agent.ts`) con **tope de 25 iteraciones** y **tope de tokens por sesión**; argumentos validados con zod; herramientas que devuelven `{ ok, data | error }` y nunca lanzan; cada llamada visible en el chat, en `GET /api/sessions/:id`, en `out/log.jsonl` y en `out/<caso>/log.jsonl` (RN5). Errores del proveedor LLM en lenguaje claro sin matar la sesión.
 
-| Método | Confianza | Cuándo |
-|---|---|---|
-| GLOSARIO | 1,0 | La etiqueta normalizada (sin tildes, mayúsculas ni signos) coincide con un sinónimo |
-| CLAVE_DIRECTA | 0,9 | Coincide con el nombre de una clave maestra |
-| APROXIMADO | ≤ 0,8 | Similitud de tokens (Jaccard ≥ 0,5) con una clave o sinónimo → "verificar" |
-| MANUAL | 1,0 | Valor dado explícitamente por el usuario en el chat |
-| SIN_MAPEO | 0 | No hay equivalencia → se pide el dato, nunca se inventa |
+**Confirmación humana (RN4):** al quedar un paquete **listo para firma**, el caso queda pendiente y el agente termina el turno preguntando si confirma el envío (el front muestra la tarjeta naranja). Solo el siguiente mensaje del usuario confirma; `proveedor_simular_envio(confirmado=true)` verifica en el servidor que esa confirmación existió y, además, rechaza paquetes bloqueados.
 
-- El repositorio se **aplana** (`representante_legal.nombre` → `representante_legal_nombre`, `cuenta_bancaria.banco` → `banco`) y se agregan derivados (`nit_completo`, `dv` calculado si falta).
-- **NIT:** se valida el dígito de verificación con el algoritmo de la DIAN (pesos 3, 7, 13, 17, 19…).
-- El glosario se acepta en tres formatos (`{clave:[sinónimos]}`, `[{clave, sinonimos}]` o `{sinónimo: clave}`).
+## 4. Elección del modelo
 
-## 4. Soportes y vigencias
+Gemini `gemini-4-hydrogen` (tier gratuito de AI Studio), con respaldo automático a `gemini-3.5-flash-lite` / `gemini-3.8-flash` y rotación de keys ante 429; Claude (`claude-opus-5-5`) seleccionable en el chat. El mapeo, la generación de formularios y la revisión de soportes son deterministas: el modelo orquesta y explica.
 
-- Índice de vigencias → por soporte: archivo, fecha de expedición, vigencia en días y periodo.
-- **Regla:** la antigüedad máxima la define el cliente; si no la define, se usa la del índice. `VIGENCIA_REGLA=estricta` aplica la más estricta de las dos (configurable según el PRD).
-- Estados: **VIGENTE**, **POR_VENCER** (≤ 5 días), **VENCIDO** y **NO_DISPONIBLE** (no indexado o archivo inexistente).
-- Fecha de referencia fija (`FECHA_REFERENCIA`) para resultados reproducibles.
-
-## 5. Formularios y paquete
-
-- **Excel:** si el cliente entrega `plantilla.xlsx`, se escribe sobre ella conservando su formato; si no, se crea la hoja con etiqueta a la izquierda y valor en la celda pedida. Los pendientes quedan como "PENDIENTE" resaltado en amarillo.
-- **PDF:** si la plantilla tiene campos AcroForm, se llenan por nombre (quedan editables); si no, se genera un PDF limpio con la tabla etiqueta/valor y el bloque de firma del representante legal.
-- **Paquete** (`out/paquetes/<caso>/` + `.zip`): formulario + soportes numerados + `LEEME-checklist.md` (estado, contenido, tabla de vigencias, observaciones y justificación). Estado **LISTO_PARA_FIRMA** o **CON_OBSERVACIONES**.
-
-## 6. Resultado de `demo.ts`
-
-| Caso | Formato | Campos | Hallazgos | Estado |
-|---|---|---|---|---|
-| co-industrias-delta | Excel (plantilla del cliente) | 17/17 | Cámara de Comercio 50 días > 30 → vencida; parafiscales por vencer | CON_OBSERVACIONES |
-| ec-corpandina | PDF (AcroForm del cliente) | 12/12 | — | LISTO_PARA_FIRMA |
-| hn-agroexport-sula | Excel (sin plantilla) | 12/14 | Licencia municipal y póliza RC sin dato; póliza no disponible | CON_OBSERVACIONES |
-| pa-logistica-istmo | PDF (generado) | 13/13 | 1 campo aproximado; Cámara de Comercio vencida | CON_OBSERVACIONES |
-
-> `<<actualizar con la salida real sobre los fixtures oficiales>>`
-
-También prueba: que el paquete limpio se bloquea si hay pendientes, que zod rechaza entradas inválidas y que los valores manuales completan los campos faltantes (14/14).
-
-## 7. Decisiones de diseño
-
-- **Lógica en código, no en el prompt:** mapeo, vigencias y archivos son reproducibles y auditables; el LLM aporta conversación, priorización y redacción.
-- **Nunca inventar datos corporativos:** cada valor viene del repositorio o de un humano, con su método y confianza visibles.
-- **Respetar la plantilla del cliente:** formularios que se ven como los espera el cliente, lo que reduce rechazos.
-- **El paquete se arma con confirmación** y re-validación; firmar es siempre un acto humano del representante legal.
-- **Adaptadores tolerantes** (`pick`, detección de archivos por patrón): absorben variaciones de nombres y formatos en los fixtures oficiales.
-- **Auditoría** en `out/auditoria.jsonl`.
-
-## 8. Análisis de costos del modelo
-
-Supuestos por caso procesado en chat: ~5 llamadas, ~8.000 tokens de entrada por llamada (60 % desde caché; el resultado de `mapear_campos` es grande) y ~800 de salida por llamada.
-
-| Modelo | $/MTok entrada · salida | Por caso | 200 casos/mes |
+| Modelo | USD / 1M tokens | Por caso (≈ 14k entrada · 1,5k salida) | 200 casos/mes |
 |---|---|---|---|
-| Claude Opus 5.5 (actual) | 4 · 20 | ≈ $0,14 | ≈ $28 |
-| Claude Sonnet 5.5 | 2 · 10 | ≈ $0,07 | ≈ $14 |
-| Claude Haiku 5.5 | 0,10 · 0,50 | ≈ $0,004 | ≈ $0,8 |
-| Gemini 4 Hydrogen (tier pago) | 1,50 · 7,50 | ≈ $0,05 | ≈ $10,5 |
-| Gemini 3.5 Flash-Lite (tier pago) | 0,30 · 2,50 | ≈ $0,014 | ≈ $2,8 |
-| Gemini (tier gratuito de AI Studio, el configurado) | 0 · 0 | $0 (con límites de tasa) | $0 |
+| gemini-4-hydrogen (tier gratuito, el configurado) | 0 · 0 | $0 (con límites de tasa) | $0 |
+| gemini-4-hydrogen (tier pago) | 1,50 · 7,50 | ≈ $0,03 | ≈ $6 |
+| gemini-3.5-flash-lite (tier pago) | 0,30 · 2,50 | ≈ $0,008 | ≈ $1,6 |
+| Claude Opus 5.5 | 4 · 20 | ≈ $0,09 | ≈ $18 |
 
-**Proveedor alternativo: Gemini.** El agente funciona igual con Google Gemini (`LLM_PROVIDER=gemini`), que se elige por conversación en el selector del chat. La capa `src/core/llm.ts` abstrae el proveedor: las herramientas, la confirmación humana y el frontend no cambian. Con el tier gratuito de AI Studio el costo es $0 (precios de referencia en tier pago, según aistudio.google.com/docs/pricing a noviembre de 2026: `gemini-4-hydrogen` $1,50 · $7,50; `gemini-3.8-flash` $0,75 · $3,75 hasta el 31-dic-2026; `gemini-3.5-flash-lite` $0,30 · $2,50; los Gemini 4 más caros, Carbon/Argon $2 · $10, que suben a $4 · $20 desde el 1-dic-2026, y Neon $3 · $15, no están en el tier gratuito y no se usan), a cambio de límites de solicitudes por minuto y por día (por eso las keys rotan ante un 429) y de que Google puede usar los datos del tier gratuito para mejorar sus productos. En producción con datos reales de clientes, conviene un tier pago o Vertex AI, o Claude con un acuerdo empresarial.
+**Resultado de `demo.ts`** (fecha de ejecución 2026-09-01):
 
-- Frente a horas de trabajo manual por formulario, el costo del modelo es marginal. La mayor parte del ahorro viene de la lógica determinista (que no consume tokens).
-- Optimización: respuestas de herramientas compactas, caché del prompt, y Sonnet o Haiku si la evaluación con los 4 casos mantiene la calidad.
+| Caso | Formato | Llenos | Faltantes | Confirmar | Listo para firma | Por qué |
+|---|---|---|---|---|---|---|
+| co-industrias-delta | xlsx | 17 | 0 | 0 | ✅ | Todo en el maestro; envío solo tras confirmar |
+| ec-corp-andina | pdf | 13 | 1 (N.º contribuyente especial) | 1 (RUC → identificador extranjero) | ⛔ | Falta `certificado_cumplimiento_tributario` |
+| hn-agroexport-sula | xlsx | 9 | 1 (Referencias comerciales) | 1 (RTN) | ⛔ | `parafiscales` vencido (2026-08-31) |
+| pa-logistica-istmo | portal | 5 | 0 | 1 (Identificación tributaria → RUC) | ✅ | Formato no soportado → `valores-portal.md` |
 
-## 9. Consideraciones de producción
+## 5. Diseño del portal web (formato "portal con usuario y contraseña")
 
-- **Protección del despliegue público:** las keys solo viven en variables del servidor (nunca llegan al navegador ni al repositorio). Para que un tercero no agote la cuota usando el chat: límite de mensajes por IP y global por hora (`RATE_LIMIT_PER_HOUR`, `RATE_LIMIT_GLOBAL_PER_HOUR`), límite de sesiones nuevas, mensajes de máximo 4.000 caracteres y código de acceso opcional (`ACCESS_CODE`) que entrega una cookie HttpOnly firmada con HMAC y también protege los archivos de `/out`. Implementado en `src/core/guard.ts`.
-- **Repositorio vivo:** datos maestros en una base (o lista SharePoint) con responsable por campo (Jurídica, Tesorería, Contabilidad) y alertas automáticas de soportes por vencer (por ejemplo, renovar la Cámara de Comercio cada 30 días).
-- **Firma electrónica:** integrar DocuSign o Adobe Sign para el representante legal; el estado del paquete pasa a FIRMADO con trazabilidad.
-- **Formularios reales:** soportar PDF escaneados sin AcroForm (posicionar texto por coordenadas o usar visión) y Excel con validaciones o listas desplegables (respetar los valores permitidos).
-- **Seguridad:** la certificación bancaria y los datos financieros son sensibles. Cifrado, acceso por rol y enlaces de descarga temporales.
-- **Glosario que aprende:** cada mapeo APROXIMADO o MANUAL confirmado se propone como nuevo sinónimo (con aprobación humana).
-- **Persistencia** de sesiones (Redis o Postgres), SSO y `demo.ts` como pruebas de regresión en CI.
+- **Estrategia:** un **navegador controlado por el agente** (Playwright en un servicio aparte, o el navegador del usuario mediante una extensión) que abre el portal, espera a que la persona inicie sesión, y luego **rellena los campos** con los valores ya validados (`valores-portal.md`), mapeando etiqueta del portal → campo con el mismo glosario. Para portales repetidos se guarda un "perfil de portal" (selectores por etiqueta, no por posición). Descarté RPA de escritorio (frágil y caro de mantener) y llamar APIs internas no documentadas del portal (rompe términos de uso).
+- **Límites:** CAPTCHA y MFA → **no se automatizan**: los resuelve la persona. Cambios de layout → los selectores por etiqueta + validación posterior (leer de vuelta lo escrito) detectan diferencias y el agente se detiene y avisa. Cargas de archivos: el agente prepara los soportes; la persona los adjunta si el portal lo exige.
+- **Credenciales:** nunca en el repositorio, en el prompt ni en los logs. Las **ingresa la persona** directamente en el portal (o vienen de su gestor de contraseñas). El agente nunca las ve; los logs registran solo "inicio de sesión manual completado".
+- **Reparto de tareas:** el **agente** abre el portal, rellena y verifica campos, y resume lo que falta; el **humano** ingresa credenciales/MFA, revisa lo diligenciado y **hace clic en "Enviar"**. Sin confirmación explícita no se envía nada (RN4).
 
-## 10. Cómo ejecutar
+## 6. Decisiones y trade-offs
 
-```bash
-npm install
-cp .env.example .env     # ANTHROPIC_API_KEY
-npm run demo             # determinista, sin LLM
-npm run dev              # http://localhost:3000
-```
+| Decisión | Alternativa descartada | Por qué |
+|---|---|---|
+| Mapeo **determinista** con el glosario; aproximados por similitud (Dice) y < 0.8 → confirmación | Que el modelo "entienda" cada etiqueta | Trazable (ruta del dato en el maestro), reproducible y sin valores inventados. |
+| Las herramientas **recalculan** el mapeo desde el maestro aunque reciban `mapeo` | Generar el formulario con el `mapeo` que manda el modelo | El modelo no puede colar un valor que no esté en el maestro. |
+| Excel **generado** con las celdas exactas de `plantilla-celdas.json` | Exigir el .xlsx original del cliente | Los fixtures traen la plantilla como JSON; con el .xlsx real se escribiría sobre él (mismo código de celdas). |
+| PDF **generado** con pdf-lib en el orden de la plantilla | Rellenar un AcroForm | El PRD lo acepta (P1) y no hay PDF original en los fixtures. |
+| Envío **simulado** con doble barrera (confirmación en servidor + paquete listo) | Botón que envía directo | RN4 exige confirmación del usuario en el turno anterior; el modelo no puede auto-confirmarse. |
 
-Despliegue en Render: Build `npm ci` · Start `npx tsx src/server.ts` · variables `ANTHROPIC_API_KEY` y `FECHA_REFERENCIA`.
+## 7. Supuestos
+
+- **Fecha de ejecución** para vigencias: argumento `hoy` de `proveedor_armar_paquete`, o `FECHA_EJECUCION`, o la fecha del sistema. La demo usa 2026-09-01 (periodo de los fixtures) para ser determinista.
+- Los soportes del repositorio son de Periferia (emitidos en CO) y se aceptan para clientes de otros países; la equivalencia legal (p. ej. "constancia de pago de obligaciones laborales" = parafiscales) la confirma la persona.
+- Portal sin plantilla: se proponen los campos estándar de un alta (razón social, identificación tributaria, dirección, teléfono, correo, representante legal); "Identificación tributaria" es ambigua → RUC en PA.
+- `País` se llena con el código del maestro (`CO`).
+- Un campo con requiere_confirmacion **no** bloquea "listo para firma" (solo soportes vencidos/ausentes lo bloquean, RN3), pero aparece en el checklist.
+
+## 8. Cobertura
+
+| HU | Estado | Notas / qué falta para producción |
+|---|---|---|
+| HU-1 Leer solicitud | ✅ | País, formato, campos, soportes, ambiguos con equivalente del país. |
+| HU-2 Mapear | ✅ | lleno / faltante / requiere_confirmacion con ruta y nota. |
+| HU-3 Formulario | ✅ xlsx (P0) · ✅ pdf (P1) · ✅ portal → valores (P2) | Producción: escribir sobre el .xlsx/AcroForm original del cliente. |
+| HU-4 Paquete | ✅ | Formulario, soportes, checklist, borrador sin datos bancarios, envío simulado con confirmación. |
+| HU-5 Errores | ✅ | Caso inexistente / plantilla corrupta → mensaje claro; el resto sigue. |
+| Front / API / ciclo | ✅ | Tool calls visibles, confirmación resaltada, `/api/sessions/:id`, topes. |
+| Bonus `modulo/` | ✅ | Generado de las mismas fuentes; demo.ts verifica que no diverja. |
+
+## 9. Uso de IA
+
+- **Asistente:** Claude Code (Claude Opus 5.5) como par de programación.
+- **Antes de la prueba** (solo con los PDF de instrucciones): base propia del agente (ciclo, adaptadores LLM, chat, despliegue, protección). Visible en el historial.
+- **Durante la prueba:** se reutilizó el núcleo ya adaptado al PRD en el reto 03 y se escribieron con la IA el mapeo con glosario y RN1, los formularios xlsx/pdf/portal, el paquete (RN2–RN4), la demo, esta documentación y el módulo.
+- **Descartado:** (1) el mapeo de la base preparada con categorías propias (GLOSARIO/APROXIMADO/MANUAL…) → reemplazado por los tres estados del PRD; (2) confirmación por botón que ejecutaba la acción (no cumple RN4); (3) incluir datos bancarios en el resumen del correo (viola RN2).
+
+## 10. Riesgos de producción y mitigación
+
+| Riesgo | Mitigación |
+|---|---|
+| Plantillas reales con celdas combinadas, validaciones o macros | Escribir sobre el archivo original con exceljs preservando formato; validar leyendo de vuelta. |
+| Glosario incompleto | Los aproximados van a confirmación y cada confirmación humana alimenta el glosario. |
+| Soportes vencidos no detectados | Vigencias en el índice + alerta previa (p. ej. cámara de comercio a 30 días). |
+| Datos sensibles (bancarios, cédula) | Solo si la plantilla los pide; nunca en el correo; acceso con SSO en producción. |
+| Portales con CAPTCHA/MFA/cambios | Humano en el bucle para credenciales y envío; selectores por etiqueta y verificación. |
+| Abuso del link / gasto de la clave | Código de acceso, límites por IP y global, topes de iteraciones y tokens. |
+| Datos de la empresa en un LLM de tier gratuito | Tier pago / Vertex AI o Claude con acuerdo empresarial. |
