@@ -1,6 +1,6 @@
 # SOLUCIÓN — Reto 01 · Agente conversacional "Registro como Proveedor"
 
-- **Link de prueba:** `<<URL_RAILWAY>>` (código de acceso en el [README](README.md))
+- **Link de prueba:** https://01-prov-production.up.railway.app (código de acceso en el [README](README.md))
 - **Repositorio:** https://github.com/alejigo24/01-prov
 - **Verificación sin modelo:** `npm install && npm run demo`
 
